@@ -9,7 +9,7 @@ Begin {C62A69F0-16DC-11CE-9E98-00AA00574A4F} Util
    StartUpPosition =   1  'CenterOwner
 End
 Attribute VB_Name = "Util"
-Attribute VB_Base = "0{81C875D4-523A-E34A-B3DC-3C147CE34B98}{EFE2AE1B-6AE9-DD42-829A-65BDA216EA4B}"
+Attribute VB_Base = "0{32CC2D38-B41C-584A-95FE-5B29AAD8BABC}{A2693F38-5BA2-DA45-8694-ACBDB26A8424}"
 Attribute VB_GlobalNameSpace = False
 Attribute VB_Creatable = False
 Attribute VB_PredeclaredId = True

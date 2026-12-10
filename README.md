@@ -26,7 +26,7 @@ Only enable macros from sources you trust. No programmatic VBA project access is
 
 ## Compatibility and status
 
-Tested interactively by the contributor on Excel for macOS during development. Windows and other Excel versions are not verified. The supplied candidate retains the legacy Utility prompt; the improved prompt was demonstrated in Excel but is not present in the supplied saved binary. See TEST_REPORT.md before publishing.
+Tested interactively by the contributor on Excel for macOS during development. Windows and other Excel versions are not verified. The supplied candidate includes the updated Utility dialog, format preservation, automatic result selection and status feedback. See TEST_REPORT.md before publishing.
 
 ## Source and build
 

@@ -96,24 +96,88 @@ Public Function UtilityGamma() As String
     UtilityGamma = utility_gamma
 End Function
 
+
 Public Sub DT_Utility()
+
     Dim v As Variant, g As Variant
-    v = Application.InputBox("1 = linear (x); 2 = exponential", APPNAME, 1, Type:=1)
+    Dim ws As Worksheet
+    Dim rootIndex As Integer
+    Dim rootCell As Range
+    Dim resultCell As Range
+    Dim utilityMode As String
+
+    If Not TypeOf ActiveSheet Is Worksheet Then Exit Sub
+
+    Set ws = ActiveSheet
+    rootIndex = Find_Node("")
+
+    If rootIndex < 1 Then
+        MsgBox "No decision tree found on this worksheet.", _
+               vbInformation, "Simple Decision Tree 1.5"
+        Exit Sub
+    End If
+
+    Set rootCell = ws.Shapes(rootIndex).TopLeftCell
+    Set resultCell = ws.Cells(rootCell.Row + 2, _
+                             rootCell.Column - 1)
+
+    v = Application.InputBox( _
+        "Select a utility function:" & vbCrLf & vbCrLf & _
+        "1 - Linear (risk neutral)" & vbCrLf & _
+        "2 - Exponential", _
+        "Simple Decision Tree 1.5 | Utility", 1, Type:=1)
+
     If VarType(v) = vbBoolean Then Exit Sub
+
     If v = 1 Then
+
         u_curve = "x"
+        utilityMode = "Linear (Risk Neutral)"
+
     ElseIf v = 2 Then
-        g = Application.InputBox("Gamma: numeric value or named range gamma", APPNAME, "gamma", Type:=2)
+
+        g = Application.InputBox( _
+            "Gamma: numeric value or named range gamma", _
+            "Simple Decision Tree 1.5 | Utility", _
+            "gamma", Type:=2)
+
         If VarType(g) = vbBoolean Then Exit Sub
-        If Not IsNumeric(g) And LCase(CStr(g)) <> "gamma" Then Exit Sub
+
+        If Not IsNumeric(g) And _
+           LCase(CStr(g)) <> "gamma" Then Exit Sub
+
         utility_gamma = CStr(g)
         u_curve = "1 +/- exp(-gamma*x)"
+        utilityMode = "Exponential"
+
     Else
         Exit Sub
     End If
+
+    On Error GoTo UtilityError
+
     Values.Recalc_Leaf_U_Values
     Values.Recalc_Tree_Values
+
+    ws.Calculate
+
+    Application.Goto Reference:=resultCell, Scroll:=False
+
+    Application.StatusBar = _
+        "Simple Decision Tree | Utility recalculated - " & _
+        utilityMode
+
+    Exit Sub
+
+UtilityError:
+
+    Application.StatusBar = False
+
+    MsgBox "Utility recalculation failed: " & Err.Description, _
+           vbExclamation, "Simple Decision Tree 1.5"
+
 End Sub
+
 
 Public Sub DT_Decision()
     Call NewNode.NewDecNode

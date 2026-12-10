@@ -175,9 +175,6 @@ Public Sub Tree_Value_Measure(node_nb)
     End If
     With ws.Cells(rw, col)
         .Formula = Replace(formul, "_", u_value_cell)
-        .NumberFormat = "General"
-        .Font.Underline = False
-        .Font.Bold = False
     End With
 
 End Sub
@@ -256,9 +253,6 @@ Public Sub U_Value_Leaf(rw, col)
     value_cell = ws.Cells(rw, col - 1).Address()
     With ws.Cells(rw, col)
         .Formula = Replace(formul, "_", value_cell)
-        .NumberFormat = "General"
-        .Font.Underline = False
-        .Font.Bold = False
     End With
 
 End Sub

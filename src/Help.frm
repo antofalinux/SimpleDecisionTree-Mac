@@ -9,7 +9,7 @@ Begin {C62A69F0-16DC-11CE-9E98-00AA00574A4F} Help
    StartUpPosition =   1  'CenterOwner
 End
 Attribute VB_Name = "Help"
-Attribute VB_Base = "0{5366C59A-E46F-A746-A324-B9FE895C0DCA}{C95949FD-55AD-374A-9220-F62DBAC43FEF}"
+Attribute VB_Base = "0{82C1A232-3263-B94E-80DD-1D009461FF43}{7C22E88D-0FED-4146-80DA-14CCE93FFE56}"
 Attribute VB_GlobalNameSpace = False
 Attribute VB_Creatable = False
 Attribute VB_PredeclaredId = True

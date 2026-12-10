@@ -1,22 +1,19 @@
 # Test report
 
-## Static checks on supplied candidate
+## Static checks on final supplied candidate
 
 - ZIP integrity: PASS.
-- Embedded VBA project: present; 19 code components extracted.
-- Ribbon: 11 embedded PNG icons and callbacks.
-- Help and About: final styling and short contributor name present in extracted RibbonMac source.
-- Utility: legacy prompt still present; improved wording not in supplied binary.
-- SHA-256: `eb731fb75af2436b2267c8f1c08986460769b0a3e93b91f5ee5ff54b7d5744dd`.
+- Embedded VBA: 19 code components extracted.
+- Utility: updated prompts, format preservation, result focus with Scroll:=False, status feedback confirmed in source.
+- SHA-256: `c509bb7ac9946e7ad6459c28435499d945c2484cab8a9c8ae6dc5ccdfdc87816`.
 
-## Interactive tests reported by contributor during development
+## Interactive tests reported by contributor
 
-Ribbon controls, tree editing, complementary probabilities, Utility and Petroil regression (expected value 30,000) were reported working. Screenshots confirm final Help rendering and earlier About and Ribbon rendering. These are development-session results, not an independent execution of the exact packaged binary.
+Petroil Linear: 30,000, Drill selected. Exponential gamma 0.00001: Drill certainty equivalent approximately -23,379; No Drill selected, root 0. Return to Linear restored 30,000 and original formatting. Contributor confirmed focus and status feedback. These are reported Excel for Mac tests, not independently executed here.
 
-## Before public release
+## Remaining before public release
 
-- Save the intended Utility prompt in the installed XLAM and re-export the final file.
-- Export all VBA components and matching form designer files from that exact final XLAM.
-- Confirm all nine Help sections fit, restart Excel and repeat Petroil and utility tests (including exponential cases).
-- Review embedded metadata for personal paths before public distribution.
-- Windows compatibility remains untested.
+- Verify exact UserForm designer exports and reproducible source.
+- Remove personal path from VBA project metadata and re-export.
+- Confirm restart persistence and all Help sections if not already checked.
+- Windows remains untested.

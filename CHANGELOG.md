@@ -9,4 +9,8 @@
 - Updated About and contributor credits.
 - Corrected a legacy Insert_Rows call for compilation.
 
-Known outstanding item: the saved candidate retains the old Utility prompt. No Windows validation yet.
+- Updated Utility dialog and preserved existing cell formats during recalculation.
+- Added automatic result selection without forced scrolling and status-bar feedback.
+- Validated Linear → Exponential → Linear on Petroil in Excel for Mac.
+
+No Windows validation yet.
