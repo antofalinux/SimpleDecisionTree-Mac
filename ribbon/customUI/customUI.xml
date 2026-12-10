@@ -1,0 +1,28 @@
+<?xml version='1.0' encoding='utf-8'?>
+<customUI xmlns="http://schemas.microsoft.com/office/2006/01/customui">
+  <ribbon>
+    <tabs>
+      <tab id="sdtTab" label="Decision Tree">
+        <group id="sdtGroup0" label="Nodes">
+          <button id="sdtDT_Decision" label="Decision" onAction="SDTAction" image="sdtDT_Decision" size="large" screentip="Decision" />
+          <button id="sdtDT_Chance" label="Chance" onAction="SDTAction" image="sdtDT_Chance" size="large" screentip="Chance" />
+        </group>
+        <group id="sdtGroup1" label="Tree editing">
+          <button id="sdtDT_Grow" label="Grow" onAction="SDTAction" image="sdtDT_Grow" size="large" screentip="Grow" />
+          <button id="sdtDT_Prune" label="Prune" onAction="SDTAction" image="sdtDT_Prune" size="large" screentip="Prune" />
+          <button id="sdtDT_Change" label="Change node" onAction="SDTAction" image="sdtDT_Change" size="large" screentip="Change node" />
+          <button id="sdtDT_Complement" label="Complement probability" onAction="SDTAction" image="sdtDT_Complement" size="large" screentip="Complement probability" />
+        </group>
+        <group id="sdtGroup2" label="Tools">
+          <button id="sdtDT_Shrink" label="Shrink" onAction="SDTAction" image="sdtDT_Shrink" size="large" screentip="Shrink" />
+          <button id="sdtDT_Flip" label="Flip" onAction="SDTAction" image="sdtDT_Flip" size="large" screentip="Flip" />
+          <button id="sdtDT_Utility" label="Utility" onAction="SDTAction" image="sdtDT_Utility" size="large" screentip="Utility" />
+        </group>
+        <group id="sdtGroup3" label="Information">
+          <button id="sdtHelpClick" label="Help" onAction="SDTAction" image="sdtHelpClick" size="large" screentip="Help" />
+          <button id="sdtAboutClick" label="About" onAction="SDTAction" image="sdtAboutClick" size="large" screentip="About" />
+        </group>
+      </tab>
+    </tabs>
+  </ribbon>
+</customUI>
